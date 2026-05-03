@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package api;
+option go_package = "GO_with_C++/pkg/pb";
+
+service EngineService {
+  rpc ExecuteAction (ActionRequest) returns (ActionResponse);
+}
+
+message ActionRequest {
+  string payload = 1;
+}
+
+message ActionResponse {
+  string result = 2;
+  bool success = 3;
+}

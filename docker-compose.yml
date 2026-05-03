@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  cpp-service:
+    build:
+      context: ./cpp
+    networks:
+      - engine-net
+    ports:
+      - "50051:50051"
+
+  go-app:
+    build:
+      context: ./GO
+    networks:
+      - engine-net
+    depends_on:
+      - cpp-service
+    environment:
+      - ENGINE_ADDR=cpp-service:50051
+    ports:
+    - "8080:8080"
+
+networks:
+  engine-net:
+    driver: bridge

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>RPC Control Panel</title>
+    <style>
+        body { font-family: sans-serif; margin: 50px; }
+        .btn { padding: 10px 20px; margin: 5px; cursor: pointer; }
+        .status-btn { background-color: #e0e0e0; }
+        .action-btn { background-color: #4CAF50; color: white; border: none; }
+    </style>
+</head>
+<body>
+    <h1>Управление через формы</h1>
+    
+    <form action="/do-action" method="POST" style="display:inline;">
+        <input type="hidden" name="data" value="status">
+        <button type="submit" class="btn status-btn">Проверить статус</button>
+    </form>
+
+    <form action="/do-action" method="POST" style="display:inline;">
+        <input type="hidden" name="data" value="run_compute">
+        <button type="submit" class="btn action-btn">Отправить на C++</button>
+    </form>
+</body>
+</html>
