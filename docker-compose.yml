@@ -14,12 +14,62 @@ services:
       context: ./GO
     networks:
       - engine-net
+    env_file:
+      - .env
     depends_on:
-      - cpp-service
+    #   - cpp-service
+      - postgresdb
     environment:
       - ENGINE_ADDR=cpp-service:50051
     ports:
-    - "8080:8080"
+    - "9090:9090"
+    - "8024:8024"
+
+  postgresdb:
+    image: postgres:17
+    container_name: DataBase
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256 --auth-local=scram-sha-256
+    ports:
+      - "${DB_PORT}:5432"
+    command:
+      - "postgres"
+      - "-c"
+      - "password_encryption=scram-sha-256"
+      - "-c"
+      - "max_connections=200"
+      - "-c"
+      - "shared_buffers=512MB"
+      - "-c"
+      - "work_mem=64MB"
+      - "-c"
+      - "maintenance_work_mem=256MB"
+      - "-c"
+      - "checkpoint_timeout=30min"
+      - "-c"
+      - "log_statement=ddl" # для тестов all можно
+    networks:
+      - engine-net
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # - ./requests/postgre/createDataBase.sql:/docker-entrypoint-initdb.d/createDataBase.sql
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_PASSWORD}" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+
+volumes:
+  pgdata:
 
 networks:
   engine-net:

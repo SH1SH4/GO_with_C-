@@ -11,8 +11,8 @@ type (
 	Config struct {
 		// App  App
 		HTTP HTTP
-		// Log  Log
-		// PG   PG
+		Log  Log
+		DB   DB
 		GRPC GRPC
 	}
 
@@ -29,15 +29,16 @@ type (
 	}
 
 	// Log -.
-	// Log struct {
-	// 	Level string `env:"LOG_LEVEL,required"`
-	// }
+	Log struct {
+		Level string `env:"LOG_LEVEL,required"`
+	}
 
 	// PG -.
-	// PG struct {
-	// 	PoolMax int    `env:"PG_POOL_MAX,required"`
-	// 	URL     string `env:"PG_URL,required"`
-	// }
+	DB struct {
+		// PoolMax int    `env:"PG_POOL_MAX,required"`
+		Type string `env:"DB_Type,required"`
+		URL  string `env:"DB_URL,required"`
+	}
 
 	// GRPC -.
 	GRPC struct {

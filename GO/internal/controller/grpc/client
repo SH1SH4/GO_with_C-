@@ -1,0 +1,27 @@
+package rpc
+
+import (
+
+	// "log"
+
+	pb "GO_with_C++/internal/controller/grpc/proto"
+	"GO_with_C++/internal/usecase/task"
+	"context"
+)
+
+type Server struct {
+	pb.UnimplementedEngineServiceServer
+	uc task.UseCase
+}
+
+func NewServer(uc task.UseCase) *Server {
+	return &Server{
+		uc: uc,
+	}
+}
+
+func (s *Server) Send(ctx context.Context) error {
+	// dec, _ := entity.NewDec(req.MinPrice)
+	err := s.uc.Take(ctx)
+	return err
+}

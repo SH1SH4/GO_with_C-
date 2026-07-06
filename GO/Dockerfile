@@ -1,4 +1,4 @@
-FROM golang:1.24-alpine
+FROM golang:1.26-alpine
 
 RUN apk add --no-cache git ca-certificates tzdata
 
@@ -10,6 +10,6 @@ RUN go mod download
 
 COPY . .
 
-EXPOSE 8080
+EXPOSE 8024
 
 CMD ["go", "run", "."]

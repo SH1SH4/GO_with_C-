@@ -1,0 +1,31 @@
+package middleware
+
+import (
+	"GO_with_C++/internal/usecase/task"
+	"context"
+	"net/http"
+	"time"
+)
+
+type LogMiddleware struct {
+	uc task.UseCase
+}
+
+func NewAuthMiddleware(uc task.UseCase) *LogMiddleware {
+	return &LogMiddleware{uc: uc}
+}
+
+func (m *LogMiddleware) MyMiddleware(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		ctx, cancel := context.WithTimeout(r.Context(), 2*time.Second)
+		defer cancel()
+		timeStart := time.Now()
+		path := r.URL.RawPath
+
+		next.ServeHTTP(w, r) // Вызов следующего звена
+		timeEnd := time.Now()
+		m.uc.LogWrite(ctx, timeStart, path, timeEnd)
+
+		// 2. Код ПОСЛЕ выполнения (например, логирование времени выполнения)
+	})
+}
