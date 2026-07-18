@@ -21,6 +21,8 @@ services:
       - postgresdb
     environment:
       - ENGINE_ADDR=cpp-service:50051
+    volumes:
+      - ./GO/internal/web:/app/internal/web
     ports:
     - "9090:9090"
     - "8024:8024"

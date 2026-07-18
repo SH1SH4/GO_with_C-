@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+    <html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <title>RPC Control Panel</title>
+        <script src="/static/htmx.min.js"></script>
+        <script src="/static/js.js"></script>
+        <link rel="stylesheet" href="/static/bootstrap.min.css">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-lg bg-body-tertiary">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">Navbar</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Кнопочка 1</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Ссылкнопочка</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" hx-get="/status" hx-target="#status" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Кнопочка с выпадашкой
+                        </a>
+                        <ul id="status" class="dropdown-menu">
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                    <a class="nav-link disabled" aria-disabled="true">Кнопочка выключена</a>
+                    </li>
+                </ul>
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Сомневаюсь что какой-то поиск тут будет" aria-label="Search"/>
+                    <button class="btn btn-outline-success" type="submit">Поиск</button>
+                </form>
+                </div>
+            </div>
+        </nav>
+        {{template "content" .}}
+    </body>

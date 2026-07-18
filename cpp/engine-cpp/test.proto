@@ -1,10 +1,14 @@
 syntax = "proto3";
 
 package api;
+
+import "google/protobuf/empty.proto";
 option go_package = "GO_with_C++/pkg/pb";
+
 
 service EngineService {
   rpc ExecuteAction (ActionRequest) returns (ActionResponse);
+  rpc GetStatus (google.protobuf.Empty) returns (StatusResponse);
 }
 
 message ActionRequest {
@@ -12,6 +16,10 @@ message ActionRequest {
 }
 
 message ActionResponse {
-  string result = 2;
-  bool success = 3;
+  string result = 1;
+  bool success = 2;
+}
+
+message StatusResponse {
+  string message = 1;
 }

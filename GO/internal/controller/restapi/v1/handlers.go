@@ -6,6 +6,7 @@ import (
 	"GO_with_C++/pkg/logger"
 	"context"
 	"encoding/json"
+	"html/template"
 	"net/http"
 )
 
@@ -15,22 +16,27 @@ type handler struct {
 }
 
 func (h *handler) helloworld(w http.ResponseWriter, r *http.Request) {
-	w.WriteHeader(http.StatusCreated)
+	tmpl, err := template.ParseFiles(
+		"internal/web/templates/navbar.html",
+		"internal/web/templates/index.html",
+	)
+	if err != nil {
+		http.Error(w, err.Error(), 500)
+		return
+	}
 
-	// w.Header().Set("Content-Type", "application/json")
-	// json.NewEncoder(w).Encode(taskData)
+	tmpl.ExecuteTemplate(w, "navbar.html", nil)
 }
 
-func (h *handler) testgrpc(w http.ResponseWriter, r *http.Request) {
+func (h *handler) checkStatus(w http.ResponseWriter, r *http.Request) {
 	resp, err := h.t.Take(context.Background())
 	if err != nil {
 		w.WriteHeader(http.StatusBadRequest)
 		h.l.Warn("BadRequest", err) // Пока лень норм писать, просто тест
 		return
 	}
-	res := response.TestResp{
-		Total: resp.Result,
-		Res:   resp.Success,
+	res := response.StatusResp{
+		Message: resp.Message,
 	}
 	w.WriteHeader(http.StatusAccepted)
 	if err := json.NewEncoder(w).Encode(res); err != nil {

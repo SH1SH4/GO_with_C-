@@ -1,0 +1,13 @@
+{{define "content"}}
+        <h1>Управление через формы</h1>
+        
+        <form action="/do-action" method="POST" style="display:inline;">
+            <input type="hidden" name="data" value="status">
+            <button type="button" class="btn btn-primary">Проверить статус</button>
+        </form>
+
+        <form action="/do-action" method="POST" style="display:inline;">
+            <input type="hidden" name="data" value="run_compute">
+            <button type="button" class="btn btn-info">Отправить на C++</button>
+        </form>
+{{end}}

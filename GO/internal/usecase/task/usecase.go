@@ -7,6 +7,8 @@ import (
 	pb "GO_with_C++/internal/controller/grpc/proto"
 	"GO_with_C++/internal/entity"
 	"GO_with_C++/internal/repo"
+
+	"google.golang.org/protobuf/types/known/emptypb"
 )
 
 // UseCase -.
@@ -29,7 +31,7 @@ func (uc *UseCase) Get(ctx context.Context, taskID string) (entity.Task, error) 
 	return task, nil
 }
 
-func (uc *UseCase) Take(ctx context.Context) (*pb.ActionResponse, error) {
-	resp, err := uc.grpc.ExecuteAction(ctx, &pb.ActionRequest{Payload: "work"})
+func (uc *UseCase) Take(ctx context.Context) (*pb.StatusResponse, error) {
+	resp, err := uc.grpc.GetStatus(ctx, &emptypb.Empty{})
 	return resp, err
 }

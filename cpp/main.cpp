@@ -7,6 +7,7 @@
 #include <grpcpp/grpcpp.h>
 #include <grpcpp/health_check_service_interface.h>
 #include <grpcpp/ext/proto_server_reflection_plugin.h>
+#include <google/protobuf/empty.pb.h>
 
 using grpc::Server;
 using grpc::ServerBuilder;
@@ -15,6 +16,7 @@ using grpc::Status;
 using api::EngineService;
 using api::ActionRequest;
 using api::ActionResponse;
+using namespace api;
 
 // Логика сервиса
 class EngineServiceImpl final : public EngineService::Service {
@@ -31,6 +33,11 @@ class EngineServiceImpl final : public EngineService::Service {
         }
         
         response->set_success(true);
+        return Status::OK;
+    }
+
+    Status GetStatus(ServerContext* context, const google::protobuf::Empty* request, StatusResponse* response) override {
+        response->set_message("C++ Engine: OK (Active)");
         return Status::OK;
     }
 };
